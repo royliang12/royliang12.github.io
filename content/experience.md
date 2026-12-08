@@ -11,7 +11,7 @@ design:
 # Page sections
 sections:
   - block: resume-experience
-    id: research-experience
+    id: exp-research
     content:
       username: me
       title: Research & Analytical Experience
@@ -21,7 +21,7 @@ sections:
       # Hugo date format
       date_format: 'January 2006'
   - block: resume-experience
-    id: industry-experience
+    id: exp-industry
     content:
       username: me
       title: Industry & Other Experience
@@ -39,6 +39,7 @@ sections:
       # Hugo date format
       date_format: 'January 2006'
   - block: resume-awards
+    id: awards
     content:
       title: Certifications and Awards
       username: me

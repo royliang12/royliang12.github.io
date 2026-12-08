@@ -1,14 +1,16 @@
 ---
 title: 'Research'
 type: landing
+
+design:
+  spacing: '5rem'
+
 sections:
   - block: markdown
     id: research
     content:
-      title: 'Research'
+      title: Working Papers & Work in Progress
       text: |-
-        ### Working Papers & Work in Progress
-
         - **Do ESG Improvements Pay Off? Evidence on Cost of Capital, Risk, and Adjustment Frictions**  
           Yun Chia Yan, Li Chuan Chou, and Gui Ping Liang  
           *Revise and Resubmit at Advances in Accounting*
@@ -24,9 +26,8 @@ sections:
   - block: markdown
     id: research-2
     content:
+      title: Conference & Workshop Presentations
       text: |-
-        ### Conference & Workshop Presentations
-
         - **Masking the Slogan: Measuring Formulaic State Language in Corporate Reports with Language Models**  
           Gui Ping Liang  
           Poster presentation at the *Asian Political Methodology Meeting (Asian PolMeth 2027)*, Hong Kong, January 8–9, 2027.
@@ -39,9 +40,8 @@ sections:
   - block: markdown
     id: research-3
     content:
+      title: Research Grant
       text: |-
-        ### Research Grant
-
         - **The Impact of ESG Ratings on Firms’ Cost of Capital and Risk**  
           National Science and Technology Council (NSTC) Undergraduate Student Research Project (Grant No. 112-2813-C-141-003-H), **Rated A**. Advisor: Prof. Li Chuan Chou.
     design:

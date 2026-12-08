@@ -21,9 +21,6 @@ sections:
         education: ''
         interests: ''
     design:
-      background:
-        gradient_mesh:
-          enable: true
       name:
         size: md # Options: xs, sm, md, lg (default), xl
       avatar:

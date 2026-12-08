@@ -16,10 +16,6 @@ section[id^="research"] .prose {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-}
-section[id^="research"] .prose:hover {
-  transform: translateY(-0.5rem);
 }
 section[id^="research"] .prose > :first-child {
   margin-top: 0;
@@ -60,6 +56,14 @@ section[id^="research"] .prose a.poster-btn {
 }
 section[id^="research"] .prose a.poster-btn:hover {
   background: var(--color-primary-700);
+}
+/* 全站：滑鼠移上去時不要位移或放大 */
+[class*="hover:scale"],
+[class*="hover:translate"],
+[class*="hover:-translate"] {
+  translate: none !important;
+  scale: none !important;
+  transform: none !important;
 }
 /* Header 的 CV 連結：粗體 */
 .nav-link[href$="CV_royliang.pdf"] {

@@ -66,6 +66,28 @@ section[id^="research"] .prose a.poster-btn:hover {
   scale: none !important;
   transform: none !important;
 }
+/* 首頁：起始高度與欄寬跟其他頁一致 */
+.resume-biography {
+  padding-top: 0;
+}
+.resume-biography > .max-w-7xl {
+  max-width: 52rem;
+}
+@media (min-width: 768px) {
+  .resume-biography .grid {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+  .resume-biography .grid > * {
+    grid-column: auto;
+  }
+}
+.resume-biography h1 {
+  font-size: 2.25rem;
+}
+/* 自介第一段與照片頂端對齊 */
+.resume-biography .bio-text > :first-child {
+  margin-top: 0;
+}
 /* Header 的 CV 連結：粗體 */
 .nav-link[href$="CV_royliang.pdf"] {
   font-weight: 700;

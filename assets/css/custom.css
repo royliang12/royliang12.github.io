@@ -47,6 +47,20 @@ section[id^="research"].hbb-section {
 section#research.hbb-section {
   padding-top: 3rem;
 }
+/* Research 頁：[Poster] 按鈕 */
+section[id^="research"] .prose a.poster-btn {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-primary-600);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+section[id^="research"] .prose a.poster-btn:hover {
+  background: var(--color-primary-700);
+}
 /* Header 的 CV 連結：粗體 */
 .nav-link[href$="CV_royliang.pdf"] {
   font-weight: 700;

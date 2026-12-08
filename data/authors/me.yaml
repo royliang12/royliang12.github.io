@@ -70,8 +70,6 @@ experience:
     org: Institute of Political Science, Academia Sinica (IPSAS) · Taipei
     category: research
     start: 2026-12-01
-    summary: |
-      - Developing automated Python scraping pipelines and LLM-assisted text coding workflows to extract and structure 1,299 Taiwan Judicial Yuan criminal rulings on state land encroachment (2019–2025).
 
   - role: Data Analyst Intern
     org: Cathay Life Insurance Co., Ltd. · Taipei

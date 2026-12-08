@@ -11,13 +11,33 @@ design:
 # Page sections
 sections:
   - block: resume-experience
+    id: research-experience
     content:
       username: me
+      title: Research & Analytical Experience
+      category: research
+      show_education: false
     design:
       # Hugo date format
       date_format: 'January 2006'
-      # Education or Experience section first?
-      is_education_first: false
+  - block: resume-experience
+    id: industry-experience
+    content:
+      username: me
+      title: Industry & Other Experience
+      category: industry
+      show_education: false
+    design:
+      # Hugo date format
+      date_format: 'January 2006'
+  - block: resume-experience
+    id: education
+    content:
+      username: me
+      show_experience: false
+    design:
+      # Hugo date format
+      date_format: 'January 2006'
   - block: resume-awards
     content:
       title: Certifications and Awards

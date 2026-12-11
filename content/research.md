@@ -19,6 +19,7 @@ sections:
           Gui Ping Liang
 
           <a class="poster-btn" href="https://drive.google.com/file/d/1Wu9ViOXLRM1tgAcmeoXXSLnTjtuIr3p7/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
+          <a class="poster-btn" href="https://drive.google.com/file/d/1e5KA2zb9Tx-XA2gDo8HPdwjs-mp8peXF/view?usp=sharing" target="_blank" rel="noopener">PDF (Draft)</a>
     design:
       columns: '1'
   - block: markdown
@@ -31,6 +32,7 @@ sections:
           Poster presentation at the *Asian Political Methodology Meeting (Asian PolMeth 2027)*, Hong Kong, January 8–9, 2027.
 
           <a class="poster-btn" href="https://drive.google.com/file/d/1PGz29ruADP9aLoWmVmz0T1FaXDENPT0s/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
+          <a class="poster-btn" href="https://drive.google.com/file/d/1cFx__tNKkZyyyIWqi2vHsuChk7y3lswi/view?usp=sharing" target="_blank" rel="noopener">PDF (Draft)</a>
     design:
       columns: '1'
   - block: markdown

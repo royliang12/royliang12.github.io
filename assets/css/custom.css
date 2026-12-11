@@ -55,6 +55,9 @@ section[id^="research"] .prose a.poster-btn {
   font-weight: 600;
   text-decoration: none;
 }
+section[id^="research"] .prose a.poster-btn + a.poster-btn {
+  margin-left: 0.6rem;
+}
 section[id^="research"] .prose a.poster-btn:hover {
   background: var(--color-primary-700);
 }

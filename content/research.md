@@ -14,12 +14,6 @@ sections:
         - **Do ESG Improvements Pay Off? Evidence on Cost of Capital, Risk, and Adjustment Frictions**  
           Yun Chia Yan, Li Chuan Chou, and Gui Ping Liang  
           *Revise and Resubmit at Advances in Accounting*
-
-        - **Distance That Divides: Interest versus Ideology in European Parliament Defection on China Economic Votes**  
-          Gui Ping Liang
-
-          <a class="poster-btn" href="https://drive.google.com/file/d/1Wu9ViOXLRM1tgAcmeoXXSLnTjtuIr3p7/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
-          <a class="poster-btn" href="https://drive.google.com/file/d/1e5KA2zb9Tx-XA2gDo8HPdwjs-mp8peXF/view?usp=sharing" target="_blank" rel="noopener">PDF (Draft)</a>
     design:
       columns: '1'
   - block: markdown
@@ -33,6 +27,13 @@ sections:
 
           <a class="poster-btn" href="https://drive.google.com/file/d/1PGz29ruADP9aLoWmVmz0T1FaXDENPT0s/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
           <a class="poster-btn" href="https://drive.google.com/file/d/1cFx__tNKkZyyyIWqi2vHsuChk7y3lswi/view?usp=sharing" target="_blank" rel="noopener">PDF (Draft)</a>
+
+        - **Distance That Divides: Interest versus Ideology in European Parliament Defection on China Economic Votes**  
+          Gui Ping Liang  
+          Panel presentation at the *84th Annual Midwest Political Science Association Conference (MPSA 2027)*, Chicago, April 1–4, 2027.
+
+          <a class="poster-btn" href="https://drive.google.com/file/d/1Wu9ViOXLRM1tgAcmeoXXSLnTjtuIr3p7/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
+          <a class="poster-btn" href="https://drive.google.com/file/d/1e5KA2zb9Tx-XA2gDo8HPdwjs-mp8peXF/view?usp=sharing" target="_blank" rel="noopener">PDF (Draft)</a>
     design:
       columns: '1'
   - block: markdown

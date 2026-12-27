@@ -6,12 +6,15 @@ main:
   - name: Bio
     url: /
     weight: 10
-  - name: Experience
-    url: experience/
-    weight: 20
   - name: Research
-    url: research/
+    url: /#research
+    weight: 20
+  - name: Experience
+    url: /#exp-research
     weight: 30
+  - name: Education
+    url: /#education
+    weight: 35
   # Portfolio is hidden. To restore it, uncomment these 3 lines and remove
   # `draft` / `cascade` from content/projects/_index.md.
   # - name: Portfolio

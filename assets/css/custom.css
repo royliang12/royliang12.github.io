@@ -1,6 +1,6 @@
-/* 全站字體大小：100% = 預設，112.5% = 放大約 12%。想更大就調高（例如 125%） */
+/* 全站字體大小：100% = 預設，85% = 縮小一成五。想更小調低，想更大調高 */
 html {
-  font-size: 100%;
+  font-size: 85%;
 }
 /* Research 頁：內文大小與其他頁一致，並做成與 Portfolio 相同的圓角卡片 */
 section[id^="research"] .prose {
@@ -99,13 +99,27 @@ section#awards.hbb-section {
   padding-top: 1.5rem !important;
   padding-bottom: 1.5rem !important;
 }
-/* 各頁最上方與導覽列的距離 */
-section#research.hbb-section,
-section#exp-research.hbb-section,
+/* 各頁最上方與導覽列的距離（首頁是一頁式，只有自介在最上方） */
+body:not(:has(.resume-biography)) section#research.hbb-section,
+body:not(:has(.resume-biography)) section#exp-research.hbb-section,
 .hbb-section:has(.resume-biography) {
   padding-top: 3rem !important;
 }
 /* Header 的 CV 連結：粗體 */
 .nav-link[href$="CV_royliang.pdf"] {
   font-weight: 700;
+}
+/* 一頁式：選單點下去平滑捲動，標題不被固定的導覽列擋住 */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 5rem;
+}
+/* 一頁式：自介與 Research 之間不要留太大空白 */
+.hbb-section:has(.resume-biography) {
+  padding-bottom: 0 !important;
+}
+.resume-biography {
+  padding-bottom: 1.5rem;
 }

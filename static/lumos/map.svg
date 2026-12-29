@@ -1,0 +1,83 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='#6b4520' stroke-linecap='round' stroke-linejoin='round'>
+<path d='M30 41L115 39L200 40L201 150L98 151L29 150Z' stroke-width='1.6'/>
+<path d='M36 46H194V144H36Z' stroke-width='0.7'/>
+<text x='115' y='100' transform='rotate(0 115 100)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>The Library</text>
+<path d='M250 26L310 24L370 25L371 105L298 106L249 105Z' stroke-width='1.6'/>
+<path d='M256 31H364V99H256Z' stroke-width='0.7'/>
+<text x='310' y='70' transform='rotate(-4 310 70)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Corpus Cellar</text>
+<circle cx='500' cy='100' r='62' stroke-width='1.6'/>
+<circle cx='500' cy='100' r='56' stroke-width='.7'/>
+<path d='M500 44V156M444 100H556M469 69L531 131M531 69L469 131' stroke-width='0.6'/>
+<text x='500' y='190' transform='rotate(3 500 190)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Tower of Regressions</text>
+<path d='M40 251L95 249L150 250L151 400L84 401L39 400Z' stroke-width='1.6'/>
+<path d='M46 256H144V394H46Z' stroke-width='0.7'/>
+<text x='95' y='330' transform='rotate(-90 95 330)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Thesis Chamber</text>
+<path d='M200 190l26 -2' stroke-width='0.9'/>
+<path d='M200 197l26 -2' stroke-width='0.9'/>
+<path d='M200 204l26 -2' stroke-width='0.9'/>
+<path d='M200 211l26 -2' stroke-width='0.9'/>
+<path d='M200 218l26 -2' stroke-width='0.9'/>
+<path d='M200 225l26 -2' stroke-width='0.9'/>
+<path d='M200 232l26 -2' stroke-width='0.9'/>
+<path d='M200 239l26 -2' stroke-width='0.9'/>
+<path d='M200 246l26 -2' stroke-width='0.9'/>
+<path d='M200 253l26 -2' stroke-width='0.9'/>
+<path d='M200 260l26 -2' stroke-width='0.9'/>
+<path d='M200 267l26 -2' stroke-width='0.9'/>
+<path d='M198 186v86M228 184v86' stroke-width='1.2'/>
+<path d='M560 250l26 -2' stroke-width='0.9'/>
+<path d='M560 257l26 -2' stroke-width='0.9'/>
+<path d='M560 264l26 -2' stroke-width='0.9'/>
+<path d='M560 271l26 -2' stroke-width='0.9'/>
+<path d='M560 278l26 -2' stroke-width='0.9'/>
+<path d='M560 285l26 -2' stroke-width='0.9'/>
+<path d='M560 292l26 -2' stroke-width='0.9'/>
+<path d='M560 299l26 -2' stroke-width='0.9'/>
+<path d='M560 306l26 -2' stroke-width='0.9'/>
+<path d='M560 313l26 -2' stroke-width='0.9'/>
+<path d='M558 246v72M588 244v72' stroke-width='1.2'/>
+<path d='M300 241L400 239L500 240L501 360L380 361L299 360Z' stroke-width='1.6'/>
+<path d='M306 246H494V354H306Z' stroke-width='0.7'/>
+<text x='400' y='305' transform='rotate(0 400 305)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Great Hall of Data</text>
+<circle cx='225' cy='440' r='46' stroke-width='1.6'/>
+<circle cx='225' cy='440' r='40' stroke-width='.7'/>
+<path d='M225 400V480M185 440H265M202 417L248 463M248 417L202 463' stroke-width='0.6'/>
+<text x='225' y='508' transform='rotate(-3 225 508)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Owlery</text>
+<path d='M350 431L415 429L480 430L481 520L402 521L349 520Z' stroke-width='1.6'/>
+<path d='M356 436H474V514H356Z' stroke-width='0.7'/>
+<text x='415' y='480' transform='rotate(4 415 480)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Coffee Passage</text>
+<path d='M520 471L565 469L610 470L611 610L556 611L519 610Z' stroke-width='1.6'/>
+<path d='M526 476H604V604H526Z' stroke-width='0.7'/>
+<text x='565' y='540' transform='rotate(90 565 540)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle'>Archive</text>
+<path d='M60 501L125 499L190 500L191 590L112 591L59 590Z' stroke-width='1.6'/>
+<path d='M66 506H184V584H66Z' stroke-width='0.7'/>
+<text x='125' y='550' transform='rotate(-3 125 550)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='13' text-anchor='middle'>Field Notes Room</text>
+<path d='M200 95C225 95 225 65 250 65' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M200 95C225 95 225 65 250 65' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M370 65C420 65 405 100 438 100' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M370 65C420 65 405 100 438 100' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M115 150V250' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M115 150V250' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M150 325C220 325 230 300 300 300' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M150 325C220 325 230 300 300 300' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M500 162C500 220 450 200 450 240' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M500 162C500 220 450 200 450 240' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M400 360C400 395 415 395 415 430' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M400 360C400 395 415 395 415 430' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M95 400C95 450 125 450 125 500' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M95 400C95 450 125 450 125 500' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M271 440H350' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M271 440H350' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M480 475H520' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M480 475H520' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M500 300C540 300 575 290 575 250' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M500 300C540 300 575 290 575 250' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M190 560C300 590 440 570 520 560' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M190 560C300 590 440 570 520 560' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M0 215C60 215 140 175 200 200' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M0 215C60 215 140 175 200 200' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M640 215C600 215 560 190 575 160' stroke-width='1.2' stroke-dasharray='5 6'/>
+<path d='M640 215C600 215 560 190 575 160' stroke-width='0.6' transform='translate(0 9)'/>
+<path d='M290 560l7-24 7 24-7 24zM273 560l24-7 24 7-24 7z' stroke-width='0.9'/>
+<text x='297' y='530' transform='rotate(0 297 530)' fill='#6b4520' stroke='none' font-family='Georgia,serif' font-style='italic' font-size='14' text-anchor='middle'>N</text>
+</svg>

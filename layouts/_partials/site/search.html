@@ -1,0 +1,6 @@
+{{/* 右上角搜尋框 */}}
+<form class="finder" role="search" hidden>
+  <input class="search" type="search" placeholder="Search research..." aria-label="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false">
+</form>
+{{- $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

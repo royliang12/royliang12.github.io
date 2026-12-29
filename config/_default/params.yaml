@@ -287,3 +287,8 @@ hugoblox:
     # Affiliate referral code for rewards program
     # Join affiliate program: https://hugoblox.com/affiliates
     affiliate_code: ""
+
+# 哈利波特彩蛋（說明見 LUMOS.md）
+lumos:
+  enable: true          # false = 整個關掉
+  font: EB Garamond     # Google Fonts 上的字型名稱，需有斜體

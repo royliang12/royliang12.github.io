@@ -1,0 +1,77 @@
+/* Lumos 彩蛋的所有樣式。圖在 static/lumos/，行為在 assets/js/lumos.js，說明見 LUMOS.md */
+/* Lumos：整頁變暗，只留游標周圍的光 */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lumos { --R: 19rem; --r: var(--R); position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: radial-gradient(circle var(--r) at var(--x) var(--y), rgba(255,200,100,.17) 0, rgba(255,200,100,.07) 38%, rgba(70,45,15,.05) 68%, rgba(70,45,15,.22) 100%);
+  animation: lumos-in 2.4s ease-in-out; }
+/* 進場：先暗下來，杖尖閃兩下，光才慢慢漫開 */
+@keyframes lumos-in {
+  0% { --r: 1px; opacity: 0; } 22% { --r: 1px; opacity: 1; }
+  30% { --r: 3.5rem; } 36% { --r: .4rem; } 46% { --r: 6rem; } 53% { --r: 2rem; }
+  100% { --r: var(--R); opacity: 1; }
+}
+/* 退場：光忽明忽暗地縮回蠟燭，全暗一下，再亮回來 */
+.lumos.off { --r: 1px; opacity: 0; animation: lumos-out 2.6s ease-in-out; }
+@keyframes lumos-out {
+  0% { --r: var(--R); opacity: 1; } 18% { --r: 8rem; } 26% { --r: 12rem; } 42% { --r: 3rem; }
+  50% { --r: 5rem; } 68% { --r: 1px; opacity: 1; } 78% { opacity: 1; } 100% { --r: 1px; opacity: 0; }
+}
+.lumos[hidden], .nox[hidden] { display: none; }
+.lumos.instant { animation: none; }
+.lumos-on, .lumos-on * { cursor: url("/lumos/wand.svg") 6 6, auto !important; }
+
+.nox { position: fixed; z-index: 51; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .15rem; background: none; border: 0; padding: .5rem; color: #f3e6c4; font: italic .875rem Georgia, serif; letter-spacing: .12em; cursor: pointer;
+  animation: nox-appear 1.6s ease-out 1.5s backwards; }
+@keyframes nox-appear { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
+.nox svg { width: 1.75rem; height: 2.9rem; overflow: visible; }
+.nox .flame { fill: #ffc24d; filter: drop-shadow(0 0 8px #ffb02e); transform-origin: 12px 19px; animation: flicker 1.3s ease-in-out infinite alternate; }
+.nox .wick { stroke: #f3e6c4; stroke-width: 1.5; }
+.nox .wax { fill: #f3e6c4; }
+.nox .smoke { fill: none; stroke: #cfd3e6; stroke-width: 1.4; stroke-linecap: round; opacity: 0; stroke-dasharray: 60; stroke-dashoffset: 60; }
+.nox:hover .flame, .nox:focus-visible .flame { animation-duration: .25s; }
+.nox.snuffed { pointer-events: none; animation: nox-vanish 2.6s ease-in forwards; }
+.nox.snuffed .flame { animation: snuff .7s ease-in forwards; }
+.nox.snuffed .smoke { animation: smoke 1.9s ease-out .55s forwards; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.88, 1.1) rotate(3deg); } }
+@keyframes snuff { 45% { fill: #7fb4ff; filter: drop-shadow(0 0 10px #5a8cff); transform: scale(.55, 1.45); } 100% { fill: #7fb4ff; transform: scale(0); opacity: 0; } }
+@keyframes smoke { 15% { opacity: .85; } 70% { stroke-dashoffset: 0; opacity: .5; } 100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-14px); } }
+@keyframes nox-vanish { 70% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(10px); } }
+@media (max-width: 720px) {
+  .lumos { --R: 13rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumos, .lumos.off, .nox, .nox.snuffed, .nox .flame, .nox.snuffed .flame, .nox.snuffed .smoke { animation: none; }
+}
+
+/* Lumos 模式：整頁換成斜體。字型在 config/_default/params.yaml 的 lumos.font 改 */
+.lumos-on body, .lumos-on input, .finder .search.spelled, .walker { font-family: var(--lumos-font, Georgia), Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-style: italic; }
+.finder .search.spelled { font-size: 1.2rem; color: #8a5a12; }
+
+/* Lumos 模式：舊羊皮紙地圖（自己畫的圖，在內容後面） */
+html.lumos-on { --bg: #f2e5c2; --text: #38240f; --muted: #67482a; --green: #6a3a12; --green-dark: #4e2a0c; --green-soft: rgba(120,80,30,.14); --line: rgba(90,58,22,.38); background: var(--bg); }
+.lumos-on body { background: transparent; }
+.lumos-on .top { background: rgba(242,229,194,.94); }
+.lumos-on :is(.card, footer, .finder .search) { background: rgba(246,235,204,.7); }
+.marauder { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; animation: map-in 3s ease-in 1s backwards;
+  background: url("/lumos/paper-grain.svg"),
+    linear-gradient(90deg, transparent calc(33.3% - 14px), rgba(120,80,30,.08) 33.3%, rgba(255,250,228,.2) calc(33.3% + 2px), transparent calc(33.3% + 18px), transparent calc(66.6% - 14px), rgba(120,80,30,.07) 66.6%, rgba(255,250,228,.18) calc(66.6% + 2px), transparent calc(66.6% + 18px)),
+    linear-gradient(180deg, transparent calc(50% - 12px), rgba(120,80,30,.07) 50%, rgba(255,250,228,.18) calc(50% + 2px), transparent calc(50% + 16px)),
+    radial-gradient(ellipse at center, transparent 55%, rgba(176,122,55,.2) 85%, rgba(130,80,28,.42) 100%),
+    url("/lumos/paper-blotch.svg"); }
+.marauder::before { content: ""; position: absolute; inset: 0; opacity: .3; filter: blur(1.2px); background: url("/lumos/map.svg") center top / 640px 640px; }
+@keyframes map-in { from { opacity: 0; } }
+.step { position: absolute; width: 13px; height: 30px; margin: -15px 0 0 -7px; background: url("/lumos/shoe.svg") center / contain no-repeat; animation: step 7s ease-out forwards; }
+@keyframes step { 0% { opacity: 0; } 5% { opacity: .85; } 60% { opacity: .6; } 100% { opacity: 0; } }
+/* 貓腳印 */
+.step.paw { width: 17px; height: 17px; margin: -9px 0 0 -9px; background-image: url("/lumos/paw.svg"); }
+.walker { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: .95rem; color: #38240f; text-shadow: 0 0 4px #f6ebcc, 0 0 8px #f6ebcc; transition: transform var(--pace, .45s) linear; }
+@media (prefers-reduced-motion: reduce) { .marauder { animation: none; } }
+
+/* 首頁照片：Lumos 時換成會動的版本 */
+.portrait { position: relative; overflow: hidden; isolation: isolate; }
+.portrait video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.portrait video { position: absolute; inset: 0; object-position: 53% 0; transform: scale(1.18); transform-origin: 53% 12%; pointer-events: none;
+  opacity: 0; filter: blur(14px) brightness(2) sepia(.8); transition: opacity 1.4s ease, filter 1.4s ease; }
+.portrait img { transition: opacity 1.4s ease, filter 1.4s ease; }
+.portrait.alive video { opacity: 1; filter: none; transition-delay: 1.5s; }
+.portrait.alive img { opacity: 0; filter: blur(14px) brightness(2) sepia(.8); transition-delay: 1.5s; }

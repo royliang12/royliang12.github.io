@@ -46,7 +46,10 @@
       </nav>
     </div>
   </header>
+  {{ partial "site/search.html" . }}
+  {{- if site.Params.lumos.enable }}
   {{ partial "site/lumos.html" . }}
+  {{- end }}
   <main class="wrap">
     {{ .body }}
   </main>

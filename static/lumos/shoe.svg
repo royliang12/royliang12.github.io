@@ -1,0 +1,11 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='20' height='46' viewBox='0 0 20 46'>
+<filter id='r'>
+<feTurbulence baseFrequency='.45' numOctaves='2'/>
+<feDisplacementMap in='SourceGraphic' scale='2.2'/>
+</filter>
+<g filter='url(#r)' fill='#2e1a08'>
+<path d='M11 2C16 2.5 18 8 17.2 14.5C16.6 19.5 14 22 14.3 27C11.8 28.6 8.4 28.6 6.2 27.3C6.4 23 3 19 3 13C3 6 6.5 1.6 11 2Z'/>
+<path d='M6.2 31.5C8.8 30.2 12.2 30.2 14.6 31.3C15.8 37 14.4 43.6 10.2 43.8C6.4 44 5 38 6.2 31.5Z'/>
+</g>
+<path d='M5 9l10 2M4.5 13.5l11 2M5.5 18l9 1.5' stroke='#e9d6a8' stroke-width='.7' opacity='.55'/>
+</svg>

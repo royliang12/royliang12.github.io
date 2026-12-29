@@ -1,0 +1,4 @@
+{{- $a := hugo.Data.authors.me -}}
+{{- $img := (resources.GetMatch "media/authors/me.*").Fill "480x480 Center" -}}
+{{- $body := partial "site/about-body.html" (dict "a" $a "img" $img) -}}
+{{- partial "site/page.html" (dict "page" . "body" $body) -}}

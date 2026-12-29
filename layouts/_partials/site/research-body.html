@@ -1,0 +1,33 @@
+{{- $r := hugo.Data.research -}}
+<section class="intro">
+  <h1>Research</h1>
+  <p>{{ .Params.intro }}</p>
+</section>
+
+<section>
+  <h2>Research themes</h2>
+  {{- range $r.themes }}
+  <a class="card theme" href="#{{ .paper }}">
+    <div class="art">{{ partial "site/icon.html" .icon }}</div>
+    <div>
+      <h3>{{ .title }} <span aria-hidden="true">→</span></h3>
+      <p>{{ .text }}</p>
+    </div>
+  </a>
+  {{- end }}
+</section>
+
+<section>
+  <h2>Working papers</h2>
+  {{- range $r.papers }}{{ partial "site/entry.html" . }}{{ end }}
+</section>
+
+<section>
+  <h2>Conference presentations</h2>
+  {{- range $r.talks }}{{ partial "site/entry.html" . }}{{ end }}
+</section>
+
+<section>
+  <h2>Research grant</h2>
+  {{- range $r.grants }}{{ partial "site/entry.html" . }}{{ end }}
+</section>

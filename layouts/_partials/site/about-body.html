@@ -1,0 +1,14 @@
+{{- $a := .a -}}
+<section class="hero">
+  <img class="portrait" src="{{ .img.RelPermalink }}" width="200" height="200" alt="{{ $a.name.display }}">
+  <div>
+    <h1>{{ $a.name.given }} <strong>{{ $a.name.family }}</strong></h1>
+    <p class="sub">{{ $a.role }}</p>
+    <p class="affil">{{ replace (index $a.affiliations 0).name ", " "<br>" | safeHTML }}</p>
+    {{ $a.bio | markdownify }}
+    <h2>Interests</h2>
+    <ul class="chips">
+      {{- range $a.interests }}<li>{{ . }}</li>{{ end -}}
+    </ul>
+  </div>
+</section>

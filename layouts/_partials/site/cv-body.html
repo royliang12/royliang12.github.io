@@ -1,0 +1,95 @@
+{{- $a := hugo.Data.authors.me -}}
+<div class="cv">
+  <div>
+    <section class="card" id="summary">
+      <h1>Curriculum Vitae</h1>
+      <dl>
+        <dt>Position</dt><dd>{{ $a.position }}</dd>
+        <dt>Institution</dt><dd>{{ (index $a.affiliations 0).name }}</dd>
+        <dt>Location</dt><dd>Taipei, Taiwan</dd>
+        {{- range $a.links }}{{ if eq .icon "envelope" }}
+        <dt>Email</dt><dd><a href="{{ .url | safeURL }}">{{ strings.TrimPrefix "mailto:" .url }}</a></dd>
+        {{- end }}{{ end }}
+      </dl>
+      <p><a class="btn primary" href="/uploads/CV_royliang.pdf">Download CV (PDF)</a></p>
+    </section>
+
+    <section class="card" id="education">
+      <h2>Education</h2>
+      {{- range $a.education }}
+      <div class="row">
+        <div class="head"><h3>{{ .degree }}</h3><span>{{ .year }}</span></div>
+        <p class="org">{{ .institution }}</p>
+        {{ with .summary }}{{ . | markdownify }}{{ end }}
+      </div>
+      {{- end }}
+    </section>
+
+    {{- range slice (dict "id" "research-experience" "title" "Research Experience" "cat" "research") (dict "id" "teaching" "title" "Teaching" "cat" "teaching") (dict "id" "industry" "title" "Industry Experience" "cat" "industry") }}
+    <section class="card" id="{{ .id }}">
+      <h2>{{ .title }}</h2>
+      {{- $items := sort (where $a.experience "category" .cat) "start" "desc" }}
+      {{- $orgs := slice }}{{ range $items }}{{ $orgs = $orgs | append .org }}{{ end }}
+      {{- range uniq $orgs }}
+      <div class="row">
+        <p class="org lead">{{ . }}</p>
+        {{- range where $items "org" . }}
+        <div class="head">
+          <h3>{{ .role }}</h3>
+          <span>{{ (time.AsTime .start).Format "Jan 2006" }} – {{ with .end }}{{ (time.AsTime .).Format "Jan 2006" }}{{ else }}Present{{ end }}</span>
+        </div>
+        {{ with .summary }}{{ . | markdownify }}{{ end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+
+    <section class="card" id="awards">
+      <h2>Awards &amp; Certifications</h2>
+      {{- range $a.awards }}
+      <div class="row">
+        <div class="head">
+          <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+          <span>{{ (time.AsTime .date).Format "2006" }}</span>
+        </div>
+        {{ with .awarder }}<p class="org">{{ . }}</p>{{ end }}
+      </div>
+      {{- end }}
+    </section>
+
+    <section class="card" id="skills">
+      <h2>Skills</h2>
+      <dl>
+        {{- range $a.skills }}
+        <dt>{{ .name }}</dt><dd>{{ range $i, $s := .items }}{{ if $i }}, {{ end }}{{ $s.label }}{{ end }}</dd>
+        {{- end }}
+      </dl>
+    </section>
+  </div>
+
+  <aside>
+    <p>Sections</p>
+    <a href="#summary">Summary</a>
+    <a href="#education">Education</a>
+    <a href="#research-experience">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#industry">Industry</a>
+    <a href="#awards">Awards</a>
+    <a href="#skills">Skills</a>
+  </aside>
+</div>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('aside a'));
+  var targets = links.map(function (a) { return document.querySelector(a.hash); });
+  function mark() {
+    var i = 0;
+    targets.forEach(function (t, n) { if (t.getBoundingClientRect().top < 140) i = n; });
+    if (innerHeight + scrollY >= document.body.scrollHeight - 2) i = links.length - 1;
+    links.forEach(function (a, n) { a.classList.toggle('on', n === i); });
+  }
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script>

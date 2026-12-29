@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site-preview", "runtimeExecutable": "/private/tmp/claude-501/s/658905797338/scratchpad/preview.sh", "runtimeArgs": [], "port": 1313 }
+  ]
+}

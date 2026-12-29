@@ -12,12 +12,13 @@ postnominals: []
 status:
   icon: "🐈‍⬛"
 role: Graduate Student in Computational Social Science
+position: MA student   # CV 頁與 footer 顯示的身分
 bio: |
-  I am 梁貴評 (Gui Ping Liang), an MA student at [GIND](https://www.nd.ntu.edu.tw/), [NTU](https://www.ntu.edu.tw/english/), and a research member of the [P²D Research Group](https://ppd-ntu.github.io/?lang=en). My research asks how political language and attitudes can be measured: how to turn what firms and legislators say and do about China into numbers that can be compared.
+  I am 梁貴評 (Gui Ping Liang), an MA student at [GIND](https://www.nd.ntu.edu.tw/), [NTU](https://www.ntu.edu.tw/english/). I am also a research assistant at [IPSAS](https://www.ipsas.sinica.edu.tw/en/), and a research member of the [P²D Research Group](https://ppd-ntu.github.io/?lang=en).
 
-  Two current papers show this. One uses language models to measure state discourse in Chinese corporate reports. The other asks why European legislators break from their party group on China-related votes. I am also interested in how people in Taiwan perceive China.
+  My research measures political language and attitudes, turning what firms and legislators say and do about China into comparable numbers. Current papers examine state discourse in Chinese corporate reports and party defection on China-related votes in the European Parliament. My methods include text mining, ideal point estimation, and spatial analysis in Python, and my background is in finance and economics.
 
-  My training is in finance and economics. Working as a research and teaching assistant in text mining and GIS taught me to build analyses that others can reproduce, and my internships in banking and real estate valuation showed me how much a conclusion depends on how something is measured.
+  I am looking for PhD opportunities in political science, economics, and computational social science. Always happy to discuss research, over coffee or a beer. Feel free to [contact me](mailto:royliang1225@gmail.com).
 
 affiliations:
   - name:  Graduate Institute of National Development, National Taiwan University
@@ -39,7 +40,6 @@ interests:
   - Attitude Measurement
   - Spatial Analysis & GIS
   - Text Mining
-  - Survey Design
 
 education:
   - degree: Master's degree, National Development
@@ -64,8 +64,8 @@ education:
       Grade: 4.0 / 4.0
 
 experience:
-  # `category` decides which list on the Experience page shows the entry: research or industry.
-  # Entries appear in the order written here.
+  # `category` 決定放在 CV 頁哪一段：research、teaching 或 industry。
+  # 同一段內依開始日期由新到舊排列。
   - role: Research Assistant
     org: Institute of Political Science, Academia Sinica (IPSAS) · Taipei
     category: research
@@ -73,7 +73,7 @@ experience:
 
   - role: Data Analyst Intern
     org: Cathay Life Insurance Co., Ltd. · Taipei
-    category: research
+    category: industry
     start: 2026-09-01
     end: 2026-12-01
     summary: |
@@ -82,7 +82,7 @@ experience:
 
   - role: Geospatial Analyst Intern
     org: Cathay Life Insurance Co., Ltd. · Taipei
-    category: research
+    category: industry
     start: 2026-02-01
     end: 2026-07-31
     summary: |
@@ -101,7 +101,7 @@ experience:
 
   - role: Teaching Assistant
     org: National Taiwan University · Taipei
-    category: research
+    category: teaching
     start: 2025-02-01
     end: 2026-01-31
     summary: |
@@ -126,15 +126,6 @@ experience:
     summary: |
       - Authored the financial analysis section of a credit report on an A-share and H-share listed manufacturing conglomerate (registered capital: RMB 4B–5B), and assisted with a domestic letter of credit and post-loan risk monitoring.
     tags: [Financial Analysis, Credit Analysis]
-
-  - role: Member
-    org: OIC Taipei · Taipei
-    category: industry
-    start: 2025-09-01
-    end: 2026-06-30
-    summary: |
-      - Researched macroeconomic, geopolitical and cross-asset market developments and helped prepare investment strategy presentations.
-    tags: [Financial Analysis, Market Research]
 
   - role: Business Operations Intern
     org: China Zheshang Bank · Hangzhou
@@ -168,12 +159,4 @@ awards:
 
   - title: First Place, Financial Services Category, Sustainable Finance and Net-Zero Innovation Proposal Competition
     date: "2023-01-01"
-    icon: hero/trophy
-
-  - title: First Place, Chuchu Mingtang Business Plan Competition
-    date: "2020-01-01"
-    icon: hero/trophy
-
-  - title: Third Place, English Presentation, National Innovation Commercial Exhibition Competition
-    date: "2019-01-01"
     icon: hero/trophy

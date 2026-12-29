@@ -3,23 +3,13 @@
 #   The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: Bio
+  - name: About me
     url: /
     weight: 10
   - name: Research
-    url: /#research
+    url: /research/
     weight: 20
-  - name: Experience
-    url: /#exp-research
-    weight: 30
-  - name: Education
-    url: /#education
-    weight: 35
-  # Portfolio is hidden. To restore it, uncomment these 3 lines and remove
-  # `draft` / `cascade` from content/projects/_index.md.
-  # - name: Portfolio
-  #   url: projects/
-  #   weight: 40
   - name: CV
-    url: uploads/CV_royliang.pdf
-    weight: 50
+    url: /cv/
+    weight: 30
+  # 之後加 Code、Teaching：照上面格式新增，並在 content/ 建立對應頁面

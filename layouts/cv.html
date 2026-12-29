@@ -1,0 +1,2 @@
+{{- $body := partial "site/cv-body.html" . -}}
+{{- partial "site/page.html" (dict "page" . "body" $body) -}}

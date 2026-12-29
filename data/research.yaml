@@ -1,0 +1,39 @@
+# Research 頁的內容。新增論文或發表，照下面格式多加一筆即可。
+themes:
+  - title: State language in corporate reports
+    text: Using language models to measure formulaic state discourse in Chinese corporate reports.
+    icon: document
+    paper: masking-the-slogan
+  - title: Defection in the European Parliament
+    text: Why European legislators break from their party group on China-related economic votes.
+    icon: parliament
+    paper: distance-that-divides
+
+papers:
+  - title: "Do ESG Improvements Pay Off? Evidence on Cost of Capital, Risk, and Adjustment Frictions"
+    authors: Yun Chia Yan, Li Chuan Chou, and **Gui Ping Liang**
+    venue: "*Revise and Resubmit at Advances in Accounting*"
+
+talks:
+  - id: masking-the-slogan
+    title: "Masking the Slogan: Measuring Formulaic State Language in Corporate Reports with Language Models"
+    authors: "**Gui Ping Liang**"
+    venue: Poster presentation at the *Asian Political Methodology Meeting (Asian PolMeth 2027)*, Hong Kong, January 8–9, 2027.
+    buttons:
+      - label: Poster
+        url: https://drive.google.com/file/d/1PGz29ruADP9aLoWmVmz0T1FaXDENPT0s/view?usp=drive_link
+      - label: PDF (Draft)
+        url: https://drive.google.com/file/d/1cFx__tNKkZyyyIWqi2vHsuChk7y3lswi/view?usp=sharing
+  - id: distance-that-divides
+    title: "Distance That Divides: Interest versus Ideology in European Parliament Defection on China Economic Votes"
+    authors: "**Gui Ping Liang**"
+    venue: Panel presentation at the *84th Annual Midwest Political Science Association Conference (MPSA 2027)*, Chicago, April 1–4, 2027.
+    buttons:
+      - label: Poster
+        url: https://drive.google.com/file/d/1Wu9ViOXLRM1tgAcmeoXXSLnTjtuIr3p7/view?usp=drive_link
+      - label: PDF (Draft)
+        url: https://drive.google.com/file/d/1e5KA2zb9Tx-XA2gDo8HPdwjs-mp8peXF/view?usp=sharing
+
+grants:
+  - title: The Impact of ESG Ratings on Firms’ Cost of Capital and Risk
+    venue: "National Science and Technology Council (NSTC) Undergraduate Student Research Project (Grant No. 112-2813-C-141-003-H), **Rated A**. Advisor: Prof. Li Chuan Chou."

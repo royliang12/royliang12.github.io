@@ -1,0 +1,76 @@
+{{/* 三個頁面共用的外框：head、導覽列、footer。用法：partial "site/page.html" (dict "page" . "body" $html) */}}
+{{- $p := .page -}}
+{{- $name := site.Params.hugoblox.identity.name -}}
+{{- $title := cond $p.IsHome $name (printf "%s | %s" $p.Title $name) -}}
+{{- $desc := site.Params.hugoblox.identity.description -}}
+{{- $css := resources.Get "css/site.css" | minify | fingerprint -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ $p.Params.canonical | default $p.RelPermalink | absURL }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ $p.Permalink }}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ partial "hooks/head-end.html" $p }}
+  {{- $ga := site.Params.hugoblox.analytics.google.measurement_id }}
+  {{- if and hugo.IsProduction $ga }}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',{{ $ga }});</script>
+  {{- end }}
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      {{ $a := hugo.Data.authors.me.name }}
+      <a class="brand" href="/">{{ $a.given }} <strong>{{ $a.family }}</strong></a>
+      <nav>
+        {{- range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if eq .URL $p.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ .body }}
+  </main>
+  <footer>
+    <div class="wrap">
+      {{- $me := hugo.Data.authors.me }}
+      <div class="cols">
+        <div>
+          <h2>{{ $name }}</h2>
+          <p>{{ $me.position }}</p>
+          <p>{{ (index $me.affiliations 0).name }}</p>
+          <p>Taipei, Taiwan</p>
+          {{- range $me.links }}{{ if eq .icon "envelope" }}
+          <p><a href="{{ .url | safeURL }}">{{ strings.TrimPrefix "mailto:" .url }}</a></p>
+          {{- end }}{{ end }}
+        </div>
+        <div>
+          <h2>Profiles</h2>
+          {{- $labels := dict "brands/github" "GitHub" "brands/linkedin" "LinkedIn" }}
+          {{- range $me.links }}{{ $url := .url }}{{ with index $labels .icon }}
+          <p><a href="{{ $url }}" target="_blank" rel="noopener">{{ . }}</a></p>
+          {{- end }}{{ end }}
+        </div>
+        <div>
+          <h2>Pages</h2>
+          {{- range site.Menus.main }}
+          <p><a href="{{ .URL }}">{{ .Name }}</a></p>
+          {{- end }}
+        </div>
+      </div>
+      <div class="base">
+        <span>© {{ now.Year }} {{ $name }}</span>
+        <span>Updated {{ now.Format "January 2006" }}</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

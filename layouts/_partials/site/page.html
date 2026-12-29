@@ -2,7 +2,8 @@
 {{- $p := .page -}}
 {{- $name := site.Params.hugoblox.identity.name -}}
 {{- $title := cond $p.IsHome $name (printf "%s | %s" $p.Title $name) -}}
-{{- $desc := site.Params.hugoblox.identity.description -}}
+{{- $desc := $p.Params.description | default site.Params.hugoblox.identity.description -}}
+{{- $photo := (resources.GetMatch "media/authors/me.*").Fill "600x600 Center" -}}
 {{- $css := resources.Get "css/site.css" | minify | fingerprint -}}
 <!DOCTYPE html>
 <html lang="en">
@@ -16,6 +17,12 @@
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ $p.Permalink }}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ $name }}">
+  <meta property="og:image" content="{{ $photo.Permalink }}">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="{{ $name }}">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ partial "hooks/head-end.html" $p }}
   {{- $ga := site.Params.hugoblox.analytics.google.measurement_id }}

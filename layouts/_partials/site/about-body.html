@@ -5,6 +5,12 @@
     <h1>{{ $a.name.given }} <strong>{{ $a.name.family }}</strong></h1>
     <p class="sub">{{ $a.role }}</p>
     <p class="affil">{{ replace (index $a.affiliations 0).name ", " "<br>" | safeHTML }}</p>
+    <p class="actions">
+      {{- $labels := dict "academicons/orcid" "ORCID" "brands/github" "GitHub" "brands/linkedin" "LinkedIn" "envelope" "Email" }}
+      {{- range $a.links }}{{ $link := . }}{{ with index $labels .icon }}
+      <a href="{{ $link.url | safeURL }}" aria-label="{{ . }}" title="{{ . }}"{{ if ne $link.icon "envelope" }} target="_blank" rel="noopener"{{ end }}>{{ partial "site/social-icon.html" $link.icon }}</a>
+      {{- end }}{{ end }}
+    </p>
   </div>
 </section>
 

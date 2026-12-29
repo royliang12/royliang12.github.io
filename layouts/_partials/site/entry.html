@@ -1,4 +1,4 @@
-<article class="entry"{{ with .id }} id="{{ . }}"{{ end }}>
+<article class="entry" data-tags="{{ .tags }}"{{ with .id }} id="{{ . }}"{{ end }}>
   <h3>{{ .title }}</h3>
   {{ with .authors }}<p>{{ . | markdownify }}</p>{{ end }}
   <p class="meta">{{ .venue | markdownify }}</p>

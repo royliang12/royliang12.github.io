@@ -4,17 +4,57 @@
   <p>{{ .Params.intro }}</p>
 </section>
 
-<section>
+<div class="tools">
+  {{- $all := append $r.grants (append $r.talks $r.papers) }}
+  <div class="filters" role="group" aria-label="Filter by topic">
+    <button type="button" data-tag="" aria-pressed="true">All {{ len $all }}</button>
+    {{- range $f := $r.filters }}
+    <button type="button" data-tag="{{ $f.id }}" aria-pressed="false">{{ $f.label }} {{ len (where $all "tags" $f.id) }}</button>
+    {{- end }}
+  </div>
+  <p><input class="search" type="search" placeholder="Search by title, author, venue or year..." aria-label="Search research"></p>
+  <p class="empty" hidden>No results. Try another keyword or topic.</p>
+</div>
+
+<section class="group">
   <h2>Working papers</h2>
   {{- range $r.papers }}{{ partial "site/entry.html" . }}{{ end }}
 </section>
 
-<section>
+<section class="group">
   <h2>Conference presentations</h2>
   {{- range $r.talks }}{{ partial "site/entry.html" . }}{{ end }}
 </section>
 
-<section>
+<section class="group">
   <h2>Research grant</h2>
   {{- range $r.grants }}{{ partial "site/entry.html" . }}{{ end }}
 </section>
+
+<script>
+(function () {
+  var box = document.querySelector('.search'), tag = '';
+  var buttons = [].slice.call(document.querySelectorAll('.filters button'));
+  function apply() {
+    var q = box.value.trim().toLowerCase(), shown = 0;
+    document.querySelectorAll('.group').forEach(function (g) {
+      var any = false;
+      g.querySelectorAll('.entry').forEach(function (e) {
+        var ok = (!tag || e.dataset.tags === tag) && e.textContent.toLowerCase().indexOf(q) > -1;
+        e.hidden = !ok;
+        if (ok) { any = true; shown++; }
+      });
+      g.hidden = !any;
+    });
+    document.querySelector('.empty').hidden = shown > 0;
+  }
+  box.addEventListener('input', apply);
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tag = b.dataset.tag;
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      apply();
+    });
+  });
+})();
+</script>

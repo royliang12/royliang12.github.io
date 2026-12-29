@@ -1,4 +1,4 @@
-# Research 頁的內容。新增論文或發表，照下面格式多加一筆即可。
+# Research 頁的內容（themes 顯示在 About me 頁）。新增論文或發表，照下面格式多加一筆即可。
 themes:
   - title: State language in corporate reports
     text: Using language models to measure formulaic state discourse in Chinese corporate reports.

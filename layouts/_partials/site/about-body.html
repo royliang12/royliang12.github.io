@@ -6,6 +6,16 @@
     <p class="sub">{{ $a.role }}</p>
     <p class="affil">{{ replace (index $a.affiliations 0).name ", " "<br>" | safeHTML }}</p>
     {{ $a.bio | markdownify }}
+    <h2>Research themes</h2>
+    {{- range hugo.Data.research.themes }}
+    <div class="card theme">
+      <div class="art">{{ partial "site/icon.html" .icon }}</div>
+      <div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+    </div>
+    {{- end }}
     <h2>Interests</h2>
     <ul class="chips">
       {{- range $a.interests }}<li>{{ . }}</li>{{ end -}}

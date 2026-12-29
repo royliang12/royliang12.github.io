@@ -77,9 +77,8 @@ h1 strong, .brand strong { font-weight: inherit; }
   .card { corner-shape: squircle; border-radius: 2.25rem; }
 }
 .intro p { max-width: 48rem; color: var(--muted); }
-.theme { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: 1.5rem; margin-bottom: 1.25rem; color: var(--text); text-decoration: none; }
-.theme:hover { border-color: var(--green); }
-.theme h3 { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.theme { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 1.25rem; margin-bottom: 1rem; }
+.theme h3 { margin-bottom: .4rem; }
 .theme p { color: var(--muted); margin: 0; }
 .art svg { width: 100%; height: auto; }
 .art .o { fill: #f4f4f5; stroke: #8b8b93; stroke-width: 3; }

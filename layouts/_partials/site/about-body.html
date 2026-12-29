@@ -1,6 +1,10 @@
 {{- $a := .a -}}
 <section class="hero">
-  <img class="portrait" src="{{ .img.RelPermalink }}" width="200" height="200" alt="{{ $a.name.display }}">
+  <div class="portrait">
+    <img src="{{ .img.RelPermalink }}" width="200" height="200" alt="{{ $a.name.display }}">
+    {{- /* Lumos 模式才會下載、播放的會動照片 */}}
+    <video src="/media/lumos-portrait.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  </div>
   <div>
     <h1>{{ $a.name.given }} <strong>{{ $a.name.family }}</strong></h1>
     <p class="sub">{{ $a.role }}</p>

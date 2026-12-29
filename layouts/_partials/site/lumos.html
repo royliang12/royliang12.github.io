@@ -36,6 +36,7 @@
     dark.hidden = false; nox.hidden = false;
     root.classList.add('lumos-on');
     store(true);
+    animatePhoto(true);
     map.hidden = false;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
     else tagName.hidden = true;
@@ -45,6 +46,7 @@
     var r = nox.querySelector('svg').getBoundingClientRect();
     root.classList.remove('lumos-on');
     store(false);
+    animatePhoto(false);
     stop();
     map.hidden = true;
     map.querySelectorAll('.step').forEach(function (p) { p.remove(); });
@@ -100,6 +102,25 @@
       tagName.style.transform = 'translate(' + (shoes.x + 18) + 'px,' + (shoes.y - 30) + 'px)';
     });
     roam(paws, [140, 280, 620]);
+  }
+  // 首頁的照片：影片真的開始播了才淡入，播不了就維持原照片。
+  // 這段腳本跑在照片之前，所以用到時才去抓元素。
+  var stopping;
+  function animatePhoto(on) {
+    var portrait = document.querySelector('.portrait');
+    if (!portrait) { if (on && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (root.classList.contains('lumos-on')) animatePhoto(true); }); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var film = portrait.querySelector('video');
+    clearTimeout(stopping);
+    if (on) {
+      film.muted = true;
+      film.onplaying = function () { if (root.classList.contains('lumos-on')) portrait.classList.add('alive'); };
+      var p = film.play();
+      if (p) p.catch(function () {});
+    } else {
+      portrait.classList.remove('alive');
+      stopping = setTimeout(function () { film.pause(); film.currentTime = 0; }, 1600);
+    }
   }
   toggle.addEventListener('click', function () { show(form.hidden); });
   function cast() {

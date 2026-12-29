@@ -137,3 +137,41 @@ aside a.on { border-color: var(--green); color: var(--text); }
   dl { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .cv .card { padding: 1.25rem; }
 }
+
+/* ── 手機版微調（只影響 720px 以下，電腦版不受影響） ── */
+@media (max-width: 720px) {
+  :root { --fs-title: 1.875rem; --fs-section: 1.25rem; --fs-item: 1.0625rem; }
+  .wrap { padding: 0 1.25rem; }
+
+  /* 導覽列縮成一行 */
+  .top { background: var(--bg); }
+  .top .wrap { min-height: 3.25rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .brand { font-size: var(--fs-body); font-weight: 600; }
+  nav { gap: 1rem; font-size: .9375rem; }
+  nav a { padding: .5rem 0; }
+
+  /* 開頭置中 */
+  main.wrap { padding-top: 1.5rem; }
+  .portrait { width: 9.5rem; height: 9.5rem; }
+  .hero h1, .hero .sub, .hero .affil { text-align: center; text-wrap: balance; }
+  main > section { margin-bottom: 2rem; }
+  .hero h2 { margin-top: 2rem; }
+
+  /* 主題卡片：小圖放左邊 */
+  .theme { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: 1rem; }
+  .art { max-width: none; }
+
+  /* 分類按鈕排成一行，可左右滑 */
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem .75rem; padding: 2px 1.25rem; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: none; padding: .45rem .9rem; }
+  .search { font-size: 1rem; }
+
+  .chips { gap: .45rem; }
+  .pill { padding: .35rem .9rem; }
+
+  /* footer：Profiles 和 Pages 並排 */
+  footer .cols { grid-template-columns: 1fr 1fr; }
+  footer .cols > :first-child { grid-column: 1 / -1; }
+  footer .base { margin-top: 1.5rem; font-size: .8125rem; }
+}

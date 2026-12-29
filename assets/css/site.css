@@ -51,12 +51,11 @@ footer .cols a:hover { color: var(--green); }
 footer .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
 /* About me */
-.hero { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-.portrait { width: 12.5rem; height: 12.5rem; border-radius: 50%; margin-top: 1.5rem; box-shadow: 0 12px 28px rgba(0,0,0,.14); }
+.hero { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.portrait { width: 12.5rem; height: 12.5rem; border-radius: 50%; box-shadow: 0 12px 28px rgba(0,0,0,.14); }
 h1 strong, .brand strong { font-weight: inherit; }
 .sub { color: var(--green); font-size: var(--fs-item); font-weight: 600; line-height: 1.45; margin: .4rem 0 .25rem; }
 .affil { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; margin-bottom: 1.5rem; }
-.hero h2 { margin-top: 2.5rem; }
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .chips li { padding: .35rem .9rem; border-radius: 2rem; background: var(--green-soft); color: var(--green-dark); font-size: var(--fs-small); }
 
@@ -126,7 +125,7 @@ aside a.on { border-color: var(--green); color: var(--text); }
 @media (max-width: 720px) {
   main.wrap { padding-top: 2rem; }
   .top .wrap { padding-top: .6rem; padding-bottom: .6rem; }
-  .hero, .theme, .cv { grid-template-columns: minmax(0, 1fr); }
+  .hero, .cv { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 1rem; }
   .portrait { margin: 0 auto; }
   .art { max-width: 9rem; }
@@ -153,7 +152,6 @@ aside a.on { border-color: var(--green); color: var(--text); }
   .portrait { width: 9.5rem; height: 9.5rem; }
   .hero h1, .hero .sub, .hero .affil { text-align: center; text-wrap: balance; }
   main > section { margin-bottom: 2rem; }
-  .hero h2 { margin-top: 2rem; }
 
   /* 主題卡片：小圖放左邊 */
   .theme { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: 1rem; }

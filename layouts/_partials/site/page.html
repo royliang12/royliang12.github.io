@@ -45,8 +45,7 @@
       <div class="cols">
         <div>
           <h2>{{ $name }}</h2>
-          <p>{{ $me.position }}</p>
-          <p>{{ (index $me.affiliations 0).name }}</p>
+          <p>National Taiwan University</p>
           <p>Taipei, Taiwan</p>
           {{- range $me.links }}{{ if eq .icon "envelope" }}
           <p><a href="{{ .url | safeURL }}">{{ strings.TrimPrefix "mailto:" .url }}</a></p>

@@ -21,14 +21,14 @@ themes:
 papers:
   - tags: esg
     title: "Do ESG Improvements Pay Off? Evidence on Cost of Capital, Risk, and Adjustment Frictions"
-    authors: Yun Chia Yan, Li Chuan Chou, and **Gui Ping Liang**
+    authors: Yun Chia Yan, Li Chuan Chou, and **Gui-Ping Liang**
     venue: "*Revise and Resubmit at Advances in Accounting*"
 
 talks:
   - id: masking-the-slogan
     tags: state-language
     title: "Masking the Slogan: Measuring Formulaic State Language in Corporate Reports with Language Models"
-    authors: "**Gui Ping Liang**"
+    authors: "**Gui-Ping Liang**"
     venue: Poster presentation at the *Asian Political Methodology Meeting (Asian PolMeth 2027)*, Hong Kong, January 8–9, 2027.
     buttons:
       - label: Poster
@@ -38,7 +38,7 @@ talks:
   - id: distance-that-divides
     tags: ep-defection
     title: "Distance That Divides: Interest versus Ideology in European Parliament Defection on China Economic Votes"
-    authors: "**Gui Ping Liang**"
+    authors: "**Gui-Ping Liang**"
     venue: Panel presentation at the *84th Annual Midwest Political Science Association Conference (MPSA 2027)*, Chicago, April 1–4, 2027.
     buttons:
       - label: Poster

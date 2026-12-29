@@ -2,8 +2,8 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Gui Ping Liang
-  given: Gui Ping
+  display: Gui-Ping Liang
+  given: Gui-Ping
   family: Liang
   alternate: '梁貴評'  # 中文姓名
   pronunciation: ''
@@ -14,7 +14,7 @@ status:
 role: Graduate Student in Computational Social Science
 position: MA student   # CV 頁與 footer 顯示的身分
 bio: |
-  I am 梁貴評 (Gui Ping Liang), an MA student at [GIND](https://www.nd.ntu.edu.tw/), [NTU](https://www.ntu.edu.tw/english/). I am also a research assistant at [IPSAS](https://www.ipsas.sinica.edu.tw/en/), and a research member of the [P²D Research Group](https://ppd-ntu.github.io/?lang=en).
+  I am 梁貴評 (Gui-Ping Liang), an MA student at [GIND](https://www.nd.ntu.edu.tw/), [NTU](https://www.ntu.edu.tw/english/). I am also a research assistant at [IPSAS](https://www.ipsas.sinica.edu.tw/en/), and a research member of the [P²D Research Group](https://ppd-ntu.github.io/?lang=en).
 
   My research measures political language and attitudes, turning what firms and legislators say and do about China into comparable numbers. Current papers examine state discourse in Chinese corporate reports and party defection on China-related votes in the European Parliament. My methods include text mining, ideal point estimation, and spatial analysis in Python, and my background is in finance and economics.
 

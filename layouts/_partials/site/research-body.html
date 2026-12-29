@@ -34,7 +34,7 @@
 <script>
 (function () {
   document.querySelectorAll('a[data-u]').forEach(function (a) { a.href = atob(a.dataset.u); });
-  var box = document.querySelector('.search'), tag = '';
+  var box = document.querySelector('main .search'), tag = '';
   var buttons = [].slice.call(document.querySelectorAll('.filters button'));
   function apply() {
     var q = box.value.trim().toLowerCase(), shown = 0;
@@ -50,6 +50,8 @@
     document.querySelector('.empty').hidden = shown > 0;
   }
   box.addEventListener('input', apply);
+  var q = new URLSearchParams(location.search).get('q');
+  if (q) { box.value = q; apply(); }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       tag = b.dataset.tag;

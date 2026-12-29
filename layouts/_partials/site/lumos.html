@@ -1,0 +1,145 @@
+{{/* 右上角搜尋的彈出框，以及 Lumos / Nox 彩蛋。搜尋框輸入 lumos 點亮，按右下角蠟燭或 Esc 關閉。 */}}
+<form class="finder" role="search" hidden>
+  <input class="search" type="search" placeholder="Search research..." aria-label="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false">
+</form>
+<div class="marauder" aria-hidden="true" hidden><span class="walker">Gui-Ping Liang</span>
+</div>
+<div class="lumos" hidden></div>
+<button type="button" class="nox" hidden>
+  <svg viewBox="0 0 24 40" aria-hidden="true">
+    <path class="flame" d="M12 2c4 5 6 8 6 11.500a6 6 0 0 1-12 0C6 10 8 7 12 2Z"/>
+    <path class="wick" d="M12 17v5"/>
+    <path class="smoke" d="M12 18c-5-5 5-8 0-14s4-9 0-14"/>
+    <rect class="wax" x="7" y="21" width="10" height="17" rx="2.500"/>
+  </svg>
+  <span>Nox</span>
+</button>
+<script>
+(function () {
+  var form = document.querySelector('.finder'), box = form.querySelector('input');
+  var toggle = document.querySelector('.find-toggle');
+  var dark = document.querySelector('.lumos'), nox = document.querySelector('.nox');
+  var root = document.documentElement, timer, typed = '', casting;
+  function store(on) { try { on ? sessionStorage.setItem('lumos', '1') : sessionStorage.removeItem('lumos'); } catch (e) {} }
+  function at(x, y) { dark.style.setProperty('--x', x + 'px'); dark.style.setProperty('--y', y + 'px'); }
+  function show(open) {
+    form.hidden = !open;
+    toggle.setAttribute('aria-expanded', open);
+    if (open) box.focus();
+  }
+  function light(x, y, instant) {
+    clearTimeout(timer);
+    at(x, y);
+    dark.classList.remove('off');
+    dark.classList.toggle('instant', !!instant);
+    nox.classList.remove('snuffed');
+    dark.hidden = false; nox.hidden = false;
+    root.classList.add('lumos-on');
+    store(true);
+    map.hidden = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+    else tagName.hidden = true;
+  }
+  function out() {
+    if (!root.classList.contains('lumos-on')) return;
+    var r = nox.querySelector('svg').getBoundingClientRect();
+    root.classList.remove('lumos-on');
+    store(false);
+    stop();
+    map.hidden = true;
+    map.querySelectorAll('.step').forEach(function (p) { p.remove(); });
+    nox.classList.add('snuffed');
+    at(r.left + r.width / 2, r.top + r.height / 2);
+    dark.classList.remove('instant');
+    dark.classList.add('off');
+    timer = setTimeout(function () { dark.hidden = true; nox.hidden = true; nox.classList.remove('snuffed'); }, 2600);
+  }
+  // 地圖上走動的腳印：左右交替，慢慢轉彎，碰到邊緣折返
+  var map = document.querySelector('.marauder'), tagName = map.querySelector('.walker'), walking = {};
+  // 兩串腳印：鞋印帶名牌，貓腳印步伐小、走得快一點
+  function track(kind, x, y, way, stride, gap) {
+    var t = { kind: kind, x: x, y: y, way: way, stride: stride, gap: gap, foot: 1 };
+    t.step = function () {
+      t.way += (Math.random() - .5) * .5;
+      var nx = t.x + Math.cos(t.way) * stride, ny = t.y + Math.sin(t.way) * stride;
+      if (nx < 40 || nx > innerWidth - 150 || ny < 100 || ny > innerHeight - 40) {
+        t.way = Math.atan2(innerHeight / 2 - t.y, innerWidth / 2 - t.x);
+        nx = t.x + Math.cos(t.way) * stride; ny = t.y + Math.sin(t.way) * stride;
+      }
+      t.x = nx; t.y = ny; t.foot = -t.foot;
+      var print = document.createElement('i');
+      print.className = 'step ' + t.kind;
+      print.style.left = t.x - Math.sin(t.way) * gap * t.foot + 'px';
+      print.style.top = t.y + Math.cos(t.way) * gap * t.foot + 'px';
+      print.style.transform = 'rotate(' + (t.way + Math.PI / 2) + 'rad) scaleX(' + t.foot + ')';
+      print.addEventListener('animationend', function () { print.remove(); });
+      map.appendChild(print);
+    };
+    return t;
+  }
+  var shoes = track('shoe', innerWidth * .25, innerHeight * .7, -.5, 34, 8);
+  var paws = track('paw', innerWidth * .75, innerHeight * .8, 3.6, 22, 6);
+  // 每串腳印自己決定節奏：小跑、慢走、停下張望，每走幾步換一次
+  function roam(trail, paces, after) {
+    var pace = paces[1], left = 0;
+    (function next() {
+      if (!document.hidden) {
+        if (left-- <= 0) { pace = paces[Math.floor(Math.random() * paces.length)]; left = 3 + Math.floor(Math.random() * 8); }
+        trail.step();
+        if (after) after(pace);
+      }
+      var rest = Math.random() < .03 ? 1400 : 0;
+      walking[trail.kind] = setTimeout(next, pace * (.85 + Math.random() * .3) + rest);
+    })();
+  }
+  function stop() { clearTimeout(walking.shoe); clearTimeout(walking.paw); }
+  function start() {
+    stop();
+    roam(shoes, [320, 560, 900], function (pace) {
+      tagName.style.setProperty('--pace', pace + 'ms');
+      tagName.style.transform = 'translate(' + (shoes.x + 18) + 'px,' + (shoes.y - 30) + 'px)';
+    });
+    roam(paws, [140, 280, 620]);
+  }
+  toggle.addEventListener('click', function () { show(form.hidden); });
+  function cast() {
+    clearTimeout(casting);
+    var word = box.value.trim().toLowerCase();
+    if (word !== 'lumos' && word !== 'nox') return false;
+    var r = toggle.getBoundingClientRect();
+    var touch = matchMedia('(pointer: coarse), (max-width: 720px)').matches;
+    var x = touch ? innerWidth / 2 : r.left - 180, y = touch ? innerHeight * .35 : r.bottom + 160;
+    box.value = ''; box.classList.remove('spelled'); box.blur(); show(false);
+    if (word === 'lumos') light(x, y);
+    else out();
+    return true;
+  }
+  box.addEventListener('input', function () {
+    var word = box.value.trim().toLowerCase(), spell = word === 'lumos' || word === 'nox';
+    clearTimeout(casting);
+    box.classList.toggle('spelled', spell);
+    if (spell) casting = setTimeout(cast, 800);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (cast()) return;
+    var q = box.value.trim();
+    if (q) location.href = '/research/?q=' + encodeURIComponent(q);
+  });
+  nox.addEventListener('click', out);
+  document.addEventListener('pointermove', function (e) { if (root.classList.contains('lumos-on') && e.target !== nox) at(e.clientX, e.clientY); });
+  ['touchstart', 'touchmove'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (root.classList.contains('lumos-on') && !nox.contains(e.target)) at(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { clearTimeout(casting); show(false); out(); return; }
+    if (e.key.length !== 1 || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    typed = (typed + e.key.toLowerCase()).slice(-5);
+    if (typed === 'lumos') light(innerWidth / 2, innerHeight / 2);
+    else if (typed.slice(-3) === 'nox') out();
+  });
+  try { if (sessionStorage.getItem('lumos')) light(innerWidth / 2, innerHeight / 3, true); } catch (e) {}
+})();
+</script>

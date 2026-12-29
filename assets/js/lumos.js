@@ -1,7 +1,7 @@
 /* Lumos 彩蛋。打 lumos 點亮；按蠟燭、Esc 或打 nox 熄滅。改法見 LUMOS.md */
 (function () {
   var dark = document.querySelector('.lumos'), nox = document.querySelector('.nox');
-  var map = document.querySelector('.marauder'), tagName = map.querySelector('.walker');
+  var map = document.querySelector('.marauder'), tags = map.querySelectorAll('.walker');
   var root = document.documentElement, timer, typed = '', walking = {};
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var font = map.dataset.font;
@@ -30,7 +30,7 @@
     animatePhoto(true);
     map.hidden = false;
     if (!calm.matches) start();
-    else tagName.hidden = true;
+    else tags.forEach(function (t) { t.hidden = true; });
   }
   function out() {
     if (!root.classList.contains('lumos-on')) return;
@@ -50,9 +50,10 @@
   // 地圖上走動的腳印：左右交替，慢慢轉彎，碰到邊緣折返
   // 兩串腳印：鞋印帶名牌，貓腳印步伐小、走得快一點
   function track(kind, x, y, way, stride, gap) {
-    var t = { kind: kind, x: x, y: y, way: way, stride: stride, gap: gap, foot: 1 };
+    var t = { kind: kind, x: x, y: y, way: way, stride: stride, gap: gap, foot: 1, count: 0 };
     t.step = function () {
-      t.way += (Math.random() - .5) * .5;
+      // 優雅的走法是平緩的 S 形弧線，其他人則隨意亂晃
+      t.way += t.graceful ? Math.sin(t.count++ / 6) * .11 : (Math.random() - .5) * .5;
       var nx = t.x + Math.cos(t.way) * stride, ny = t.y + Math.sin(t.way) * stride;
       if (nx < 40 || nx > innerWidth - 150 || ny < 100 || ny > innerHeight - 40) {
         t.way = Math.atan2(innerHeight / 2 - t.y, innerWidth / 2 - t.x);
@@ -70,6 +71,8 @@
     return t;
   }
   var shoes = track('shoe', innerWidth * .25, innerHeight * .7, -.5, 34, 8);
+  var heels = track('heel', innerWidth * .55, innerHeight * .45, 1.2, 30, 2.5);  // 左右腳靠近中線，像走直線
+  heels.graceful = true;
   var paws = track('paw', innerWidth * .75, innerHeight * .8, 3.6, 22, 6);
   // 每串腳印自己決定節奏：小跑、慢走、停下張望，每走幾步換一次
   function roam(trail, paces, after) {
@@ -80,17 +83,25 @@
         trail.step();
         if (after) after(pace);
       }
-      var rest = Math.random() < .03 ? 1400 : 0;
-      walking[trail.kind] = setTimeout(next, pace * (.85 + Math.random() * .3) + rest);
+      // 優雅的那一位節奏固定、不停頓
+      var rest = !trail.graceful && Math.random() < .03 ? 1400 : 0;
+      var jitter = trail.graceful ? 1 : .85 + Math.random() * .3;
+      walking[trail.kind] = setTimeout(next, pace * jitter + rest);
     })();
   }
-  function stop() { clearTimeout(walking.shoe); clearTimeout(walking.paw); }
+  function stop() { clearTimeout(walking.shoe); clearTimeout(walking.heel); clearTimeout(walking.paw); }
+  // 讓名字跟著自己的腳印走
+  function follow(trail) {
+    var tag = map.querySelector('.walker[data-feet="' + trail.kind + '"]');
+    return function (pace) {
+      tag.style.setProperty('--pace', pace + 'ms');
+      tag.style.transform = 'translate(' + (trail.x + 18) + 'px,' + (trail.y - 30) + 'px)';
+    };
+  }
   function start() {
     stop();
-    roam(shoes, [320, 560, 900], function (pace) {
-      tagName.style.setProperty('--pace', pace + 'ms');
-      tagName.style.transform = 'translate(' + (shoes.x + 18) + 'px,' + (shoes.y - 30) + 'px)';
-    });
+    roam(shoes, [320, 560, 900], follow(shoes));
+    roam(heels, [720], follow(heels));
     roam(paws, [140, 280, 620]);
   }
   // 首頁的照片：影片真的開始播了才淡入，播不了就維持原照片

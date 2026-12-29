@@ -292,3 +292,5 @@ hugoblox:
 lumos:
   enable: true          # false = 整個關掉
   font: EB Garamond     # Google Fonts 上的字型名稱，需有斜體
+  walker: Roy Liang     # 鞋印旁的名字
+  companion: Rebecca    # 高跟鞋印旁的名字

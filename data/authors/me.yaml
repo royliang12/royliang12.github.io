@@ -26,6 +26,8 @@ affiliations:
 
 # Contact / social links. Add your own below (uncomment and fill in).
 links:
+  - icon: academicons/orcid
+    url: https://orcid.org/0009-0006-3443-5397
   - icon: brands/github
     url: https://github.com/royliang12
   - icon: brands/linkedin

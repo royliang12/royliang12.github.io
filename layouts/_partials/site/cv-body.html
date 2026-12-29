@@ -10,6 +10,9 @@
         {{- range $a.links }}{{ if eq .icon "envelope" }}
         <dt>Email</dt><dd><a href="{{ .url | safeURL }}">{{ strings.TrimPrefix "mailto:" .url }}</a></dd>
         {{- end }}{{ end }}
+        {{- range $a.links }}{{ if eq .icon "academicons/orcid" }}
+        <dt>ORCID</dt><dd><a href="{{ .url }}" target="_blank" rel="noopener me">{{ strings.TrimPrefix "https://orcid.org/" .url }}</a></dd>
+        {{- end }}{{ end }}
       </dl>
       <p><a class="btn primary" href="/uploads/CV_royliang.pdf">Download CV (PDF)</a></p>
     </section>

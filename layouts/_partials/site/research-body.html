@@ -33,6 +33,7 @@
 
 <script>
 (function () {
+  document.querySelectorAll('a[data-u]').forEach(function (a) { a.href = atob(a.dataset.u); });
   var box = document.querySelector('.search'), tag = '';
   var buttons = [].slice.call(document.querySelectorAll('.filters button'));
   function apply() {

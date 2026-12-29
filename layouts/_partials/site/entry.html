@@ -2,5 +2,5 @@
   <h3>{{ .title }}</h3>
   {{ with .authors }}<p>{{ . | markdownify }}</p>{{ end }}
   <p class="meta">{{ .venue | markdownify }}</p>
-  {{ with .buttons }}<p class="actions">{{ range . }}<a class="pill" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>{{ end }}
+  {{ with .buttons }}<p class="actions">{{ range . }}<a class="pill" data-u="{{ .url | base64Encode }}" target="_blank" rel="nofollow noopener">{{ .label }}</a>{{ end }}</p>{{ end }}
 </article>

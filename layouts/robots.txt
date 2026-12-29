@@ -1,0 +1,11 @@
+# AI 訓練與 AI 搜尋爬蟲：不要抓 Research 頁（poster、paper 的連結在這裡）
+{{- range slice "GPTBot" "ChatGPT-User" "OAI-SearchBot" "ClaudeBot" "Claude-User" "Claude-SearchBot" "anthropic-ai" "CCBot" "Google-Extended" "Applebot-Extended" "PerplexityBot" "Bytespider" "Amazonbot" "meta-externalagent" "cohere-ai" "Diffbot" }}
+User-agent: {{ . }}
+{{- end }}
+Disallow: /research/
+
+# 一般搜尋引擎照常
+User-agent: *
+Disallow:
+
+Sitemap: {{ "sitemap.xml" | absURL }}

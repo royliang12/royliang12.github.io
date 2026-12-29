@@ -53,7 +53,7 @@
         </div>
         <div>
           <h2>Profiles</h2>
-          {{- $labels := dict "brands/github" "GitHub" "brands/linkedin" "LinkedIn" }}
+          {{- $labels := dict "academicons/orcid" "ORCID" "brands/github" "GitHub" "brands/linkedin" "LinkedIn" }}
           {{- range $me.links }}{{ $url := .url }}{{ with index $labels .icon }}
           <p><a href="{{ $url }}" target="_blank" rel="noopener">{{ . }}</a></p>
           {{- end }}{{ end }}

@@ -9,7 +9,7 @@ filters:
     label: ESG and cost of capital
 
 themes:
-  - title: State language in corporate reports
+  - title: State Language in Corporate Reports
     text: Using language models to measure formulaic state discourse in Chinese corporate reports.
     icon: document
     paper: masking-the-slogan
@@ -17,7 +17,7 @@ themes:
     text: Why European legislators break from their party group on China-related economic votes.
     icon: parliament
     paper: distance-that-divides
-  - title: ESG and financing market characteristics
+  - title: ESG and Financing Market Characteristics
     text: How financing markets and firms' sources of funding shape the way ESG ratings affect them.
     icon: capital
     paper: do-esg-improvements-pay-off

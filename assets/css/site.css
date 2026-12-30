@@ -213,10 +213,11 @@ nav { align-items: center; }
 .project .actions svg { width: 1em; height: 1em; fill: currentColor; }
 .project .pill[aria-expanded="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
 .panel { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.panel p, .panel li { font-size: var(--fs-small); }
 .panel h4 { margin: 1rem 0 .4rem; font-size: var(--fs-small); color: var(--muted); }
 .code { position: relative; }
-.code pre { margin: 0; padding: 1rem; overflow-x: auto; border-radius: .75rem; background: rgba(0,0,0,.05); font-size: .8125rem; line-height: 1.55; }
-.code .copy { position: absolute; top: .5rem; right: .5rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); color: var(--muted); padding: .1rem .7rem; font-size: .75rem; cursor: pointer; }
+.code pre { margin: 0; padding: 1rem; overflow-x: auto; border-radius: .75rem; background: rgba(0,0,0,.05); font-size: var(--fs-small); line-height: 1.55; }
+.code .copy { position: absolute; top: .5rem; right: .5rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); color: var(--muted); padding: .1rem .7rem; font-size: var(--fs-small); cursor: pointer; }
 .soon { margin: 5rem 0 0; text-align: center; color: var(--muted); font-size: var(--fs-small); }
 
 /* 各頁開頭的大標區塊：留白寬一點 */

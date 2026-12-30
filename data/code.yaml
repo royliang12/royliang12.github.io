@@ -12,15 +12,11 @@ projects:
   github: https://github.com/royliang12/taiwan-judgment-scraper
 
   details: |
-    Search criteria are written in a YAML file. The number of results is checked against a manual search
-    on the website before anything is downloaded, so that the completeness of a dataset can be audited.
+    The number of results is checked against a manual search before anything is downloaded, so that
+    the completeness of a dataset can be audited. A second step cleans the text and builds tables.
 
-    After downloading, a second step cleans the text, splits each decision into sections, and builds
-    tables from the main text. The rules were developed on criminal judgments under the Wildlife
-    Conservation Act. Accuracy has not been measured, so check a sample against the source before analysis.
-
-    This is an unofficial tool. Requests are rate limited, and decisions may contain personal data that
-    should be handled in line with applicable law and research ethics.
+    This is an unofficial tool. Accuracy of the tables has not been measured, so check a sample
+    against the source. Decisions may contain personal data and should be handled accordingly.
 
   before:
     - "[Python 3.10 or later](https://www.python.org/downloads/)"

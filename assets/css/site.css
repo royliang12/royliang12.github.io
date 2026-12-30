@@ -200,3 +200,33 @@ nav { align-items: center; }
 /* 首頁圓形照片：裁近一點，臉的大小和 Lumos 的影片版一致（影片樣式在 lumos.css） */
 .portrait { overflow: hidden; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); transform-origin: 39% 13%; }
+
+/* Code 頁專案卡 */
+.project { padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+.project h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; }
+.lang { border: 1px solid var(--line); border-radius: 2rem; padding: 0 .65rem; font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
+.project .tagline { margin: .3rem 0 .8rem; color: var(--muted); }
+.features { margin: 0; padding-left: 1.1rem; font-size: var(--fs-small); }
+.features li::marker { color: var(--green); }
+.project .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 0; }
+.project .actions .pill { display: inline-flex; align-items: center; gap: .35rem; margin: 0; background: transparent; font: inherit; font-size: var(--fs-small); cursor: pointer; }
+.project .actions svg { width: 1em; height: 1em; fill: currentColor; }
+.project .pill[aria-expanded="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
+.panel { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.panel h4 { margin: 1rem 0 .4rem; font-size: var(--fs-small); color: var(--muted); }
+.code { position: relative; }
+.code pre { margin: 0; padding: 1rem; overflow-x: auto; border-radius: .75rem; background: rgba(0,0,0,.05); font-size: .8125rem; line-height: 1.55; }
+.code .copy { position: absolute; top: .5rem; right: .5rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); color: var(--muted); padding: .1rem .7rem; font-size: .75rem; cursor: pointer; }
+.soon { margin: 5rem 0 0; text-align: center; color: var(--muted); font-size: var(--fs-small); }
+
+/* 各頁開頭的大標區塊：留白寬一點 */
+main > section.intro { padding-top: 1.5rem; margin-bottom: 3.5rem; }
+.intro h1 { margin-bottom: 1.25rem; }
+.intro p { margin: 0; line-height: 1.8; }
+@media (max-width: 40rem) {
+  main > section.intro { padding-top: .5rem; margin-bottom: 2.5rem; }
+  .intro h1 { margin-bottom: .9rem; }
+}
+
+/* 短頁面也保留捲軸的位置，換頁時 header 才不會左右跳 */
+html { scrollbar-gutter: stable; }

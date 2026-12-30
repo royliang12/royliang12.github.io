@@ -17,9 +17,14 @@ themes:
     text: Why European legislators break from their party group on China-related economic votes.
     icon: parliament
     paper: distance-that-divides
+  - title: ESG and financing market characteristics
+    text: How financing markets and firms' sources of funding shape the way ESG ratings affect them.
+    icon: capital
+    paper: do-esg-improvements-pay-off
 
 papers:
-  - tags: esg
+  - id: do-esg-improvements-pay-off
+    tags: esg
     title: "Do ESG Improvements Pay Off? Evidence on Cost of Capital, Risk, and Adjustment Frictions"
     authors: Yun-Chia Yan, Li-Chuan Chou, and **Gui-Ping Liang**
     venue: "*Revise and Resubmit at Advances in Accounting*"

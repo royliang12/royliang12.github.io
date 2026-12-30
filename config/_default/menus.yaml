@@ -6,7 +6,10 @@ main:
   - name: Research
     url: /research/
     weight: 20
+  - name: Code
+    url: /code/
+    weight: 25
   - name: CV
     url: /cv/
     weight: 30
-  # 之後加 Code、Teaching：照上面格式新增，並在 content/ 建立對應頁面
+  # 之後加 Teaching：照上面格式新增，並在 content/ 建立對應頁面

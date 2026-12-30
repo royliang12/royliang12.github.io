@@ -1,0 +1,72 @@
+<section class="intro">
+  <h1>Code &amp; Projects</h1>
+  <p>{{ .Params.intro }}</p>
+</section>
+
+<section>
+  {{- range $i, $p := hugo.Data.code.projects }}
+  <article class="card project">
+    <h3>{{ $p.name }} {{ with $p.lang }}<span class="lang">{{ . }}</span>{{ end }}</h3>
+    <p class="tagline">{{ $p.tagline }}</p>
+    {{ with $p.features }}<ul class="features">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    <p class="actions">
+      {{ if $p.details }}<button type="button" class="pill" aria-expanded="false" aria-controls="p{{ $i }}-details">Details</button>{{ end }}
+      {{ if $p.install }}<button type="button" class="pill" aria-expanded="false" aria-controls="p{{ $i }}-install">Install</button>{{ end }}
+      {{ if $p.demo }}<button type="button" class="pill" aria-expanded="false" aria-controls="p{{ $i }}-demo">Demo</button>{{ end }}
+      {{ if $p.cite }}<button type="button" class="pill" aria-expanded="false" aria-controls="p{{ $i }}-cite">Cite</button>{{ end }}
+      {{ with $p.github }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "site/social-icon.html" "brands/github" }}GitHub</a>{{ end }}
+    </p>
+
+    {{ with $p.details }}<div class="panel" id="p{{ $i }}-details" hidden>{{ . | markdownify }}</div>{{ end }}
+    {{ if $p.install }}
+    <div class="panel" id="p{{ $i }}-install" hidden>
+      {{ with $p.before }}<h4>Before installing</h4><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+      <h4>Install</h4>
+      {{ partial "site/code-block.html" $p.install }}
+    </div>
+    {{ end }}
+    {{ if $p.demo }}
+    <div class="panel" id="p{{ $i }}-demo" hidden>
+      <h4>Search criteria</h4>{{ partial "site/code-block.html" $p.demo }}
+      {{ with $p.run }}<h4>Run</h4>{{ partial "site/code-block.html" . }}{{ end }}
+      {{ with $p.output }}<h4>Output</h4>{{ partial "site/code-block.html" . }}{{ end }}
+    </div>
+    {{ end }}
+    {{ if $p.cite }}
+    <div class="panel" id="p{{ $i }}-cite" hidden>
+      <h4>If you use this software, please cite</h4>
+      <p>{{ $p.cite | markdownify }}</p>
+      {{ with $p.bibtex }}<h4>BibTeX</h4>{{ partial "site/code-block.html" . }}{{ end }}
+    </div>
+    {{ end }}
+  </article>
+  {{- else }}
+  <p>Coming soon. In the meantime, see <a href="https://github.com/royliang12" target="_blank" rel="noopener">my GitHub</a>.</p>
+  {{- end }}
+  {{- /* 專案超過三個就不顯示 */ -}}
+  {{- if and hugo.Data.code.projects (le (len hugo.Data.code.projects) 3) }}
+  <p class="soon">More projects on the way.</p>
+  {{- end }}
+</section>
+
+<script>
+  // 按鈕展開／收合，一張卡一次只開一個
+  document.querySelectorAll('.project').forEach(card => {
+    const buttons = card.querySelectorAll('button[aria-controls]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      buttons.forEach(b => {
+        const on = open && b === button;
+        b.setAttribute('aria-expanded', on);
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+    }));
+  });
+  document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+      button.textContent = 'Copied';
+    } catch (e) { button.textContent = 'Failed'; }
+    setTimeout(() => button.textContent = 'Copy', 1500);
+  }));
+</script>

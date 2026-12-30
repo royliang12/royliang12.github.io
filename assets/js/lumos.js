@@ -39,6 +39,8 @@
     store(false);
     animatePhoto(false);
     stop();
+    document.querySelectorAll('.fx').forEach(function (p) { p.remove(); });
+    clearMarks();
     map.hidden = true;
     map.querySelectorAll('.step').forEach(function (p) { p.remove(); });
     nox.classList.add('snuffed');
@@ -66,7 +68,7 @@
       print.style.top = t.y + Math.cos(t.way) * gap * t.foot + 'px';
       print.style.transform = 'rotate(' + (t.way + Math.PI / 2) + 'rad) scaleX(' + t.foot + ')';
       print.addEventListener('animationend', function () { print.remove(); });
-      map.appendChild(print);
+      map.querySelector('.trails').appendChild(print);
     };
     return t;
   }
@@ -100,9 +102,9 @@
   }
   function start() {
     stop();
-    roam(shoes, [320, 560, 900], follow(shoes));
-    roam(heels, [720], follow(heels));
-    roam(paws, [140, 280, 620]);
+    roam(shoes, [700, 950, 1350], follow(shoes));
+    roam(heels, [1100], follow(heels));
+    roam(paws, [420, 600, 950]);
   }
   // 首頁的照片：影片真的開始播了才淡入，播不了就維持原照片
   var stopping;
@@ -129,6 +131,79 @@
     var touch = matchMedia('(pointer: coarse), (max-width: 720px)').matches;
     light(touch ? innerWidth / 2 : r.left - 180, touch ? innerHeight * .35 : r.bottom + 160);
   }
+  // 金粉元件
+  function fx(cls, x, y, vars) {
+    var el = document.createElement('i');
+    el.className = 'fx ' + cls;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    for (var k in vars) el.style.setProperty(k, vars[k]);
+    el.addEventListener('animationend', function () { el.remove(); });
+    document.body.appendChild(el);
+  }
+  function magic() { return root.classList.contains('lumos-on') && !calm.matches; }
+  // 金色底：同一行併成一條，色塊重複使用、跟著選取滑動；停手 3 秒後淡出
+  var marks = [], framing = false, fading;
+  function clearMarks() { clearTimeout(fading); marks.forEach(function (m) { m.remove(); }); marks = []; }
+  function lines() {
+    var sel = getSelection(), out = [];
+    if (!root.classList.contains('lumos-on') || sel.isCollapsed || !sel.rangeCount) return out;
+    var range = sel.getRangeAt(0);
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node;
+    while ((node = walker.nextNode())) {
+      if (!node.data.trim() || !range.intersectsNode(node)) continue;
+      var part = document.createRange();
+      part.selectNodeContents(node);
+      if (node === range.startContainer) part.setStart(node, range.startOffset);
+      if (node === range.endContainer) part.setEnd(node, range.endOffset);
+      Array.prototype.forEach.call(part.getClientRects(), function (r) {
+        if (!r.width) return;
+        var mid = r.top + r.height / 2, gap = r.height;
+        var line = out.filter(function (l) { return Math.abs(l.mid - mid) < gap / 2 && r.left < l.right + gap && r.right > l.left - gap; })[0];
+        if (!line) return out.push({ mid: mid, left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+        line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right);
+        line.top = Math.min(line.top, r.top); line.bottom = Math.max(line.bottom, r.bottom);
+      });
+    }
+    return out;
+  }
+  function mark() {
+    framing = false;
+    var found = lines();
+    if (!found.length) {  // 取消選取：淡掉而不是瞬間消失
+      marks.forEach(function (m) { m.classList.remove('on'); });
+      return;
+    }
+    found.forEach(function (l, i) {
+      var m = marks[i];
+      if (!m) { m = marks[i] = document.createElement('i'); m.className = 'gold-mark'; document.body.appendChild(m); }
+      m.style.left = l.left + scrollX - 2 + 'px'; m.style.top = l.top + scrollY + 'px';
+      m.style.width = l.right - l.left + 4 + 'px'; m.style.height = l.bottom - l.top + 'px';
+      void m.offsetWidth;  // 讓新色塊從透明淡入
+      m.classList.add('on');
+    });
+    marks.splice(found.length).forEach(function (m) { m.remove(); });
+    clearTimeout(fading);
+    fading = setTimeout(function () { marks.forEach(function (m) { m.classList.remove('on'); }); }, 3000);
+  }
+  document.addEventListener('selectionchange', function () {
+    if (!framing) { framing = true; requestAnimationFrame(mark); }
+  });
+
+  // 選取文字：金粉從選到的地方灑出來
+  var dusted = 0;
+  document.addEventListener('selectionchange', function () {
+    var sel = getSelection(), now = Date.now();
+    if (!magic() || sel.isCollapsed || !sel.rangeCount || now - dusted < 90) return;
+    dusted = now;
+    var rects = sel.getRangeAt(0).getClientRects();
+    if (!rects.length) return;
+    for (var n = 0; n < 7 && document.querySelectorAll('.fx.dust').length < 70; n++) {
+      var r = rects[Math.floor(Math.random() * rects.length)];
+      fx('dust', r.left + Math.random() * r.width, r.top + Math.random() * r.height, {
+        '--dx': (Math.random() - .5) * 28 + 'px', '--dy': 6 + Math.random() * 26 + 'px', '--s': 2 + Math.random() * 3 + 'px'
+      });
+    }
+  });
   document.addEventListener('spell', function (e) { cast(e.detail); });
   nox.addEventListener('click', out);
   document.addEventListener('pointermove', function (e) { if (root.classList.contains('lumos-on') && e.target !== nox) at(e.clientX, e.clientY); });

@@ -62,6 +62,8 @@ html.lumos-on { --bg: #f2e5c2; --text: #38240f; --muted: #67482a; --green: #6a3a
 @keyframes map-in { from { opacity: 0; } }
 .step { position: absolute; width: 13px; height: 30px; margin: -15px 0 0 -7px; background: url("/lumos/shoe.svg") center / contain no-repeat; animation: step 7s ease-out forwards; }
 @keyframes step { 0% { opacity: 0; } 5% { opacity: .85; } 60% { opacity: .6; } 100% { opacity: 0; } }
+/* 腳印和名字的濃淡：1 最深，數字越小越淡 */
+.trails { opacity: .45; }
 /* 高跟鞋印 */
 .step.heel { width: 12px; height: 27px; margin: -13px 0 0 -6px; background-image: url("/lumos/heel.svg"); animation: step-heel 9s ease-out forwards; }
 /* 鞋跟先落地，前掌再暈開，之後慢慢淡掉 */
@@ -84,3 +86,17 @@ html.lumos-on { --bg: #f2e5c2; --text: #38240f; --muted: #67482a; --green: #6a3a
 .portrait img { transition: opacity 1.4s ease, filter 1.4s ease; }
 .portrait.alive video { opacity: 1; filter: none; transition-delay: 1.5s; }
 .portrait.alive img { opacity: 0; filter: blur(14px) brightness(2) sepia(.8); transition-delay: 1.5s; }
+
+.fx { position: fixed; z-index: 52; pointer-events: none; }
+/* 選取文字時的金色底和金粉 */
+.lumos-on ::selection { background: transparent; }
+/* 金色底自己畫，3 秒後淡出；文字仍是選取狀態，可以照常複製 */
+.gold-mark { position: absolute; z-index: 1; pointer-events: none; border-radius: .4em; background: rgba(232,183,62,.42); mix-blend-mode: multiply; opacity: 0;
+  transition: left .14s ease-out, width .14s ease-out, top .14s ease-out, opacity 1.2s ease; }
+.gold-mark.on { opacity: 1; transition: left .14s ease-out, width .14s ease-out, top .14s ease-out, opacity .25s ease; }
+.fx.dust { width: var(--s); height: var(--s); border-radius: 50%; background: #fff3c4; box-shadow: 0 0 3px 1px #d99a06, 0 0 9px 3px rgba(214,140,0,.6); animation: dust 1.3s ease-out forwards; }
+@keyframes dust {
+  0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; transform: scale(1); }
+  45% { opacity: .45; } 65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
+}

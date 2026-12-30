@@ -1,0 +1,56 @@
+# Code 頁的專案。多個專案就照同樣格式往下加。
+# 按鈕只會出現有填內容的那幾個：details、before/install、demo、cite
+projects:
+- name: Taiwan Judgment Scraper
+  lang: Python
+  tagline: Batch retrieval of court decisions from Taiwan's Judicial Yuan for research datasets
+  features:
+    - Splits queries that exceed the site's 500-result limit
+    - Saves the full text and official PDF of every decision
+    - Resumes interrupted downloads and reconciles the counts at the end of each run
+    - Builds rule-based tables of defendants and judges
+  github: https://github.com/royliang12/taiwan-judgment-scraper
+
+  details: |
+    Search criteria are written in a YAML file. The number of results is checked against a manual search
+    on the website before anything is downloaded, so that the completeness of a dataset can be audited.
+
+    After downloading, a second step cleans the text, splits each decision into sections, and builds
+    tables from the main text. The rules were developed on criminal judgments under the Wildlife
+    Conservation Act. Accuracy has not been measured, so check a sample against the source before analysis.
+
+    This is an unofficial tool. Requests are rate limited, and decisions may contain personal data that
+    should be handled in line with applicable law and research ethics.
+
+  before:
+    - "[Python 3.10 or later](https://www.python.org/downloads/)"
+    - The total number of results from the same search done by hand on the [Judgment Search System](https://judgment.judicial.gov.tw/FJUD/Default_AD.aspx)
+  install: |
+    git clone https://github.com/royliang12/taiwan-judgment-scraper.git
+    cd taiwan-judgment-scraper
+    python -m venv .venv
+    source .venv/bin/activate      # Windows: .venv\Scripts\activate
+    pip install -e .
+    cp config.example.yaml config.yaml
+
+  # 範例裡的值都是虛構的
+  demo: |
+    # config.yaml
+    trial_limit: 0
+    output_dir: output
+    searches:
+      - name: example
+        expected_count: 1
+        case_types: 刑事
+        courts: 地方法院
+        date_from: 2024/01/01
+        date_to: 2024/12/31
+        main_text: 虛構保護法
+        include_types: 判決
+  run: |
+    python -m judgment_scraper download
+    python -m judgment_scraper structure
+  output: |
+    # output/3_編碼/example/defendants.csv (selected columns, invented values)
+    defendant_id  defendant_name  verdict  prison_months  commute_ntd_per_day
+    D000001       王大明          有罪     3              1000
